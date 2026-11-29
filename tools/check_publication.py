@@ -22,7 +22,7 @@ def ignored(paths):
 
 def main():
     allowed = {
-        'README.md', 'SOURCE.md', 'LICENSE', 'NOTICE', 'build.gradle',
+        'README.md', 'README.en.md', 'SOURCE.md', 'LICENSE', 'NOTICE', 'build.gradle',
         'gradle/wrapper/gradle-wrapper.jar',
         'src/main/java/com/poweredsmelting/Example.java',
         'src/main/resources/assets/createpoweredsmelting/example.json',

@@ -1,5 +1,7 @@
 # Create: Powered Smelting
 
+简体中文 | [English](README.en.md)
+
 用旋转动力熔化金属，把熔体当成真正的流体运输，再用机械冲压浇注成锭、粒和板。
 
 Melt metals with rotational power, move them as fluid, and cast them back into ingots.

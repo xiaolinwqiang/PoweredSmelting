@@ -10,7 +10,7 @@
 - `examples/`：KubeJS 示例。
 - `models/casting_table.bbmodel`、`models/preview_casting_table.png`：本项目铸型台模型源文件与预览。
 - `tools/`：本项目资源生成与校验脚本。
-- `README.md`、`SOURCE.md`、`LICENSE`、`NOTICE`、`.gitignore`：项目说明、许可证、版权与提交边界。
+- `README.md`、`README.en.md`、`SOURCE.md`、`LICENSE`、`NOTICE`、`.gitignore`：项目说明、许可证、版权与提交边界。
 
 上述目录用于本项目内容，不应放入第三方源码、jar 或含第三方内嵌资源的模型。
 
