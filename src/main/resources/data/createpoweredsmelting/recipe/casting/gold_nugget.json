@@ -1,0 +1,21 @@
+{
+  "type": "createpoweredsmelting:casting",
+  "heat_requirement": "none",
+  "ingredients": [
+    {
+      "item": "createpoweredsmelting:nugget_mold"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 64,
+      "tag": "createpoweredsmelting:molten_gold"
+    }
+  ],
+  "processing_time": 40,
+  "results": [
+    {
+      "id": "minecraft:gold_nugget",
+      "count": 4
+    }
+  ]
+}

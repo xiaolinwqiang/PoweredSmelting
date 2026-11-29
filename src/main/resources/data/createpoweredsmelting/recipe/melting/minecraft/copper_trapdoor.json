@@ -1,0 +1,16 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:copper_trapdoor"
+    }
+  ],
+  "processing_time": 240,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_copper",
+      "amount": 432
+    }
+  ]
+}

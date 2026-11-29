@@ -1,0 +1,16 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:green_valve_handle"
+    }
+  ],
+  "processing_time": 240,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_copper",
+      "amount": 410
+    }
+  ]
+}

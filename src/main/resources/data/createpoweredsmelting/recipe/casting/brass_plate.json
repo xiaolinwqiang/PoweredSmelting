@@ -1,0 +1,20 @@
+{
+  "type": "createpoweredsmelting:casting",
+  "heat_requirement": "none",
+  "ingredients": [
+    {
+      "item": "createpoweredsmelting:plate_mold"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 144,
+      "tag": "createpoweredsmelting:molten_brass"
+    }
+  ],
+  "processing_time": 120,
+  "results": [
+    {
+      "id": "create:brass_sheet"
+    }
+  ]
+}

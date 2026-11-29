@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.poweredsmelting.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "PressingBehaviourMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

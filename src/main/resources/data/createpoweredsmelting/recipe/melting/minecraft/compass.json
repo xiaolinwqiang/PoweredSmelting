@@ -1,0 +1,16 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:compass"
+    }
+  ],
+  "processing_time": 320,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_iron",
+      "amount": 547
+    }
+  ]
+}

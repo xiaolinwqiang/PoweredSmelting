@@ -1,0 +1,16 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_boots"
+    }
+  ],
+  "processing_time": 320,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_iron",
+      "amount": 576
+    }
+  ]
+}

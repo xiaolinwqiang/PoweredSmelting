@@ -1,0 +1,130 @@
+plugins {
+    id "idea"
+    id "net.neoforged.moddev" version "2.0.141"
+}
+
+apply from: "./gradle/java.gradle"
+
+group = "com.poweredsmelting"
+version = "${minecraft_version}-${mod_version}"
+archivesBaseName = mod_id
+
+idea {
+    module {
+        downloadJavadoc = true
+        downloadSources = true
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    validateAccessTransformers = false
+
+    if (file('src/main/resources/META-INF/accesstransformer.cfg').exists()) {
+        accessTransformers.from "src/main/resources/META-INF/accesstransformer.cfg"
+    }
+
+    // Parchment mappings are omitted: moddev resolves them through maven.neoforged.net,
+    // which is unreachable on this machine. Restore the parchment block if that changes.
+
+    mods {
+        "${mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+
+    runs {
+        configureEach {
+            systemProperty 'forge.logging.markers', ''
+            systemProperty 'forge.logging.console.level', 'info'
+            jvmArguments = ["-XX:+IgnoreUnrecognizedVMOptions", "-XX:+AllowEnhancedClassRedefinition"]
+        }
+
+        client {
+            client()
+            gameDirectory = project.file('run')
+        }
+
+        server {
+            server()
+            gameDirectory = project.file('run/server')
+        }
+
+        data {
+            data()
+            gameDirectory = project.file('run')
+            systemProperty 'forge.logging.markers', 'REGISTRIES,REGISTRYDUMP'
+            systemProperty 'forge.logging.console.level', 'debug'
+            programArguments.addAll("--mod", mod_id as String, "--all", "--output", file("src/generated/resources/").getAbsolutePath(), "--existing", file("src/main/resources").getAbsolutePath())
+        }
+    }
+}
+
+sourceSets.main {
+    resources {
+        srcDir 'src/generated/resources'
+        exclude '.cache/'
+    }
+}
+
+// maven.neoforged.net is unreachable on this machine. Gradle treats a connection failure as
+// fatal rather than falling through to the next repository, so the groups that also live on a
+// reachable maven are pinned there with exclusiveContent.
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = "https://maven.createmod.net" } }
+        filter {
+            includeGroup "com.simibubi.create"
+            includeGroup "net.createmod.ponder"
+            includeGroup "dev.engine-room.flywheel"
+            includeGroup "net.createmod.catnip"
+        }
+    }
+    exclusiveContent {
+        forRepository { maven { url = "https://mvn.devos.one/snapshots" } }
+        filter { includeGroup "com.tterrag.registrate" }
+    }
+    exclusiveContent {
+        forRepository { maven { url = "https://maven.blamejared.com" } }
+        filter { includeGroup "mezz.jei" }
+    }
+    exclusiveContent {
+        forRepository { maven { url = "https://maven.latvian.dev/releases" } }
+        filter { includeGroup "dev.latvian.mods" }
+    }
+    maven { url = "https://maven.createmod.net" }
+    maven { url = "https://mvn.devos.one/snapshots" }
+    maven { url = "https://maven.blamejared.com" }
+    maven { url = "https://maven.latvian.dev/releases" }
+    maven {
+        url = 'https://www.cursemaven.com'
+        content { includeGroup "curse.maven" }
+    }
+    maven {
+        url = "https://api.modrinth.com/maven"
+        content { includeGroup "maven.modrinth" }
+    }
+    mavenLocal()
+    flatDir { dirs 'libs' }
+}
+
+dependencies {
+    implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
+    implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
+    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
+    runtimeOnly("dev.engine-room.flywheel:flywheel-neoforge-${minecraft_version}:${flywheel_version}")
+    implementation("com.tterrag.registrate:Registrate:${registrate_version}")
+    implementation("mezz.jei:jei-${jei_minecraft_version}-neoforge:${jei_version}")
+    compileOnly("net.fabricmc:sponge-mixin:0.15.2+mixin.0.8.7")
+    compileOnly("dev.latvian.mods:kubejs-neoforge:2101.7.2-build.368") { transitive = false }
+}
+
+processResources {
+    def buildProps = project.properties.clone()
+    buildProps.put('file', [jarVersion: project.version])
+
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand buildProps
+    }
+}

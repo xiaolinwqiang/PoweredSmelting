@@ -1,0 +1,16 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:mechanical_mixer"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_iron",
+      "amount": 684
+    }
+  ]
+}

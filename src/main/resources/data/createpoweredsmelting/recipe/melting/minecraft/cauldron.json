@@ -1,0 +1,16 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:cauldron"
+    }
+  ],
+  "processing_time": 560,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_iron",
+      "amount": 1008
+    }
+  ]
+}

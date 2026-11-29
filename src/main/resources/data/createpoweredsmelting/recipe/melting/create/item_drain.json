@@ -1,0 +1,20 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:item_drain"
+    }
+  ],
+  "processing_time": 160,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_copper",
+      "amount": 136
+    },
+    {
+      "id": "createpoweredsmelting:molten_iron",
+      "amount": 51
+    }
+  ]
+}

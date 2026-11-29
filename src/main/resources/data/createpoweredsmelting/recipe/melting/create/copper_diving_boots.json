@@ -1,0 +1,16 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:copper_diving_boots"
+    }
+  ],
+  "processing_time": 320,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_copper",
+      "amount": 547
+    }
+  ]
+}

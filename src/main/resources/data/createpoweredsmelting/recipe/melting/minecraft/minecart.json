@@ -1,0 +1,16 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:minecart"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_iron",
+      "amount": 720
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:smart_fluid_pipe"
+    }
+  ],
+  "processing_time": 240,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_brass",
+      "amount": 136
+    },
+    {
+      "id": "createpoweredsmelting:molten_iron",
+      "amount": 136
+    },
+    {
+      "id": "createpoweredsmelting:molten_copper",
+      "amount": 102
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "createpoweredsmelting:powered_crucible",
+    "createpoweredsmelting:casting_table",
+    "createpoweredsmelting:condensed_copper",
+    "createpoweredsmelting:condensed_iron",
+    "createpoweredsmelting:condensed_gold",
+    "createpoweredsmelting:condensed_zinc",
+    "createpoweredsmelting:condensed_brass"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "createpoweredsmelting:block/condensed_zinc_top",
+    "bottom": "createpoweredsmelting:block/condensed_zinc_bottom",
+    "side": "createpoweredsmelting:block/condensed_zinc_side",
+    "particle": "createpoweredsmelting:block/condensed_zinc_side"
+  }
+}

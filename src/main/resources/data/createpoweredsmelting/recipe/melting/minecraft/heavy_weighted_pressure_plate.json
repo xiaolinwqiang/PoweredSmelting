@@ -1,0 +1,16 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "minecraft:heavy_weighted_pressure_plate"
+    }
+  ],
+  "processing_time": 160,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_iron",
+      "amount": 288
+    }
+  ]
+}

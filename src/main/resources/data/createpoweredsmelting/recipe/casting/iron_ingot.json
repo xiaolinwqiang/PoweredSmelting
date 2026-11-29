@@ -1,0 +1,20 @@
+{
+  "type": "createpoweredsmelting:casting",
+  "heat_requirement": "none",
+  "ingredients": [
+    {
+      "item": "createpoweredsmelting:ingot_mold"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 144,
+      "tag": "createpoweredsmelting:molten_iron"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "id": "minecraft:iron_ingot"
+    }
+  ]
+}

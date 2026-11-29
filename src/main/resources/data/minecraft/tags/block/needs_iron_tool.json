@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "createpoweredsmelting:condensed_copper",
+    "createpoweredsmelting:condensed_iron",
+    "createpoweredsmelting:condensed_gold",
+    "createpoweredsmelting:condensed_zinc",
+    "createpoweredsmelting:condensed_brass"
+  ]
+}

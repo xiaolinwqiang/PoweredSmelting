@@ -1,0 +1,20 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:deployer"
+    }
+  ],
+  "processing_time": 400,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_brass",
+      "amount": 547
+    },
+    {
+      "id": "createpoweredsmelting:molten_iron",
+      "amount": 136
+    }
+  ]
+}

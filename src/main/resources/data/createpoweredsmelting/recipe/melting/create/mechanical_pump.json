@@ -1,0 +1,16 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:mechanical_pump"
+    }
+  ],
+  "processing_time": 80,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_copper",
+      "amount": 102
+    }
+  ]
+}

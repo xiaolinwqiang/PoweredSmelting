@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PCP",
+    "CFC",
+    "PCP"
+  ],
+  "key": {
+    "P": {
+      "item": "create:copper_sheet"
+    },
+    "C": {
+      "item": "create:andesite_casing"
+    },
+    "F": {
+      "item": "create:basin"
+    }
+  },
+  "result": {
+    "id": "createpoweredsmelting:powered_crucible",
+    "count": 1
+  }
+}

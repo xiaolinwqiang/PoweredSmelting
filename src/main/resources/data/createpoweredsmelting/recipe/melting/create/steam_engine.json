@@ -1,0 +1,20 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:steam_engine"
+    }
+  ],
+  "processing_time": 800,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_copper",
+      "amount": 1231
+    },
+    {
+      "id": "createpoweredsmelting:molten_gold",
+      "amount": 136
+    }
+  ]
+}

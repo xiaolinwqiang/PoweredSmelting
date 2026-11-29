@@ -1,0 +1,20 @@
+{
+  "type": "createpoweredsmelting:melting",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "item": "create:steam_whistle"
+    }
+  ],
+  "processing_time": 160,
+  "results": [
+    {
+      "id": "createpoweredsmelting:molten_copper",
+      "amount": 136
+    },
+    {
+      "id": "createpoweredsmelting:molten_gold",
+      "amount": 136
+    }
+  ]
+}
