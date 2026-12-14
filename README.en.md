@@ -91,7 +91,7 @@ Obsidian        | Obsidian        | Obsidian
 2. Right-click to insert items. Right-click with an empty hand to take them back.
 3. Use a powered Mechanical Pump to move molten metal into a Create Fluid Tank, or collect 1000 mB with a bucket.
 4. Insert a mold into the Casting Table, then fill it with a Spout, Mechanical Pump and pipes, or a bucket.
-5. Place a Create Mechanical Press **exactly two blocks above the Casting Table** and supply rotational power.
+5. Sneak-right-click the top of the Casting Table with a Create Mechanical Press to place it **two blocks above the table**. Leave the intervening block empty for the press head and supply rotational power.
 6. After pressing, right-click with an empty hand to collect the output. Right-click again to remove the mold.
 
 > A pipe alone does not provide pressure. Moving molten metal between containers requires a powered Mechanical Pump.

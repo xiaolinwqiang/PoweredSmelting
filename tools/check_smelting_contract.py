@@ -80,6 +80,25 @@ def main():
     mixin = resource_text(container, 'createpoweredsmelting.mixins.json')
     if 'PressingBehaviourMixin' not in mixin:
         errors.append('mixin config does not list PressingBehaviourMixin')
+    if 'AssemblyOperatorBlockItemMixin' not in json.loads(mixin)['mixins']:
+        errors.append('missing casting table press placement hook')
+    placement = text(ROOT, 'src/main/java/com/poweredsmelting/mixin/AssemblyOperatorBlockItemMixin.java')
+    for marker in ('MechanicalPressBlock', 'CastingTableBlock', 'isSecondaryUseActive()', 'Direction.UP',
+                   'isEmptyBlock(gap)', 'table.above(2)', 'canBeReplaced()', 'InteractionResult.FAIL',
+                   'adjustContext(context, table)', 'target.equals(adjusted.getClickedPos())'):
+        if marker not in placement:
+            errors.append(f'press placement missing {marker}')
+    goggles = table.split('boolean addToGoggleTooltip(', 1)[-1].split('protected void write(', 1)[0]
+    if 'canCastNow()' in goggles or 'getBlockState(worldPosition.above(2))' not in goggles:
+        errors.append('press presence must be checked independently of casting readiness')
+    if 'clientPacket && tag.getBoolean("PressCycleActive")' not in table:
+        errors.append('press cycle state must reach goggles without resuming on disk load')
+    for lang in ('en_us', 'zh_cn'):
+        messages = json.loads(resource_text(container, f'assets/{MODID}/lang/{lang}.json'))
+        for status in ('no_press', 'no_fluid', 'pressing'):
+            key = f'{MODID}.goggles.casting_table.{status}'
+            if not messages.get(key) or key not in goggles:
+                errors.append(f'missing casting status {key} ({lang})')
     mods = resource_text(container, 'META-INF/neoforge.mods.toml')
     if 'createpoweredsmelting.mixins.json' not in mods:
         errors.append('mods.toml does not load the mixin config')

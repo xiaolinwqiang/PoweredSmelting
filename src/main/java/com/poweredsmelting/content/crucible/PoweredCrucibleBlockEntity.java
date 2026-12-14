@@ -69,7 +69,7 @@ public class PoweredCrucibleBlockEntity extends KineticBlockEntity {
 
     public PoweredCrucibleBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
-        tank = new MoltenMetalTank(CPConfigs.common().crucible.fluidCapacity.get());
+        tank = MoltenMetalTank.create(CPConfigs.common().crucible.fluidCapacity.get());
         tank.setChanged(() -> {
             setChanged();
             sendData();
@@ -230,7 +230,7 @@ public class PoweredCrucibleBlockEntity extends KineticBlockEntity {
      * itself. No timed cooling drop is created any more.
      */
     public void dropContents() {
-        if (level == null)
+        if (level == null || level.isClientSide)
             return;
         for (FluidStack stored : tank.getFluids())
             CoolingMetalHandler.leak(level, worldPosition, stored);
@@ -316,10 +316,10 @@ public class PoweredCrucibleBlockEntity extends KineticBlockEntity {
                     source = fluid;
                     break;
                 }
-        if (source == null) {
-            current = FluidStack.EMPTY;
+        if (source == null && !current.isEmpty())
+            return ItemInteractionResult.FAIL;
+        if (source == null)
             source = fluids.get(0);
-        }
         int space = MoltenMetalFilterItem.CAPACITY - current.getAmount();
         if (space <= 0)
             return ItemInteractionResult.FAIL;
@@ -390,11 +390,12 @@ public class PoweredCrucibleBlockEntity extends KineticBlockEntity {
         for (FluidStack stored : tank.getFluids()) {
             if (stored.getAmount() < 1000 || !stored.isComponentsPatchEmpty())
                 continue;
-            FluidStack drained = tank.drain(stored.copyWithAmount(1000), IFluidHandler.FluidAction.EXECUTE);
-            ItemStack filled = ModFluids.filledBucket(drained);
+            FluidStack portion = stored.copyWithAmount(1000);
+            ItemStack filled = ModFluids.filledBucket(portion);
             if (filled.isEmpty())
-                return ItemInteractionResult.FAIL;
-            player.setItemInHand(hand, filled);
+                continue;
+            tank.drain(portion, IFluidHandler.FluidAction.EXECUTE);
+            player.setItemInHand(hand, net.minecraft.world.item.ItemUtils.createFilledResult(held, player, filled));
             return ItemInteractionResult.SUCCESS;
         }
         return ItemInteractionResult.FAIL;

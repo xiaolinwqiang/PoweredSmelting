@@ -4,6 +4,7 @@
   "package": "com.poweredsmelting.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AssemblyOperatorBlockItemMixin",
     "PressingBehaviourMixin"
   ],
   "injectors": {

@@ -5,6 +5,7 @@ This project is licensed under the GNU Lesser General Public License,
 version 3 or (at your option) any later version. See LICENSE.
 
 Third-party dependencies (NeoForge, Create, Ponder, Registrate, Flywheel,
-JEI and KubeJS) are not included as source in this repository. Gradle
+JEI, KubeJS and Create: Fluid Logistics) are not included as source in
+this repository. Gradle
 resolves them from their official repositories, and each remains under
 its own license.

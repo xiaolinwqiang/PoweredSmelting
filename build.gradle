@@ -101,15 +101,23 @@ repositories {
         url = 'https://www.cursemaven.com'
         content { includeGroup "curse.maven" }
     }
-    maven {
-        url = "https://api.modrinth.com/maven"
-        content { includeGroup "maven.modrinth" }
+    exclusiveContent {
+        forRepository {
+            maven { url = "https://api.modrinth.com/maven" }
+        }
+        filter { includeGroup "maven.modrinth" }
     }
     mavenLocal()
     flatDir { dirs 'libs' }
 }
 
+configurations {
+    fluidLogistics
+    compileOnly.extendsFrom fluidLogistics
+}
+
 dependencies {
+    fluidLogistics("maven.modrinth:createfluidlogistic:OrnAMJBN") { transitive = false } // 1.3.3, MC 1.21.1
     implementation("com.simibubi.create:create-${minecraft_version}:${create_version}:slim") { transitive = false }
     implementation("net.createmod.ponder:ponder-neoforge:${ponder_version}+mc${minecraft_version}")
     compileOnly("dev.engine-room.flywheel:flywheel-neoforge-api-${minecraft_version}:${flywheel_version}")
@@ -127,4 +135,24 @@ processResources {
     filesMatching(['META-INF/neoforge.mods.toml']) {
         expand buildProps
     }
+}
+
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+
+// Separate JVMs exercise optional class loading as well as both storage implementations.
+["tankStandalone", "tankWithLogistics"].each { taskName ->
+    tasks.register(taskName, JavaExec) {
+        group = "verification"
+        mainClass = "com.poweredsmelting.content.crucible.TankTest"
+        enableAssertions = true
+        classpath = sourceSets.test.output + sourceSets.main.runtimeClasspath
+        if (taskName == "tankWithLogistics") {
+            classpath += configurations.fluidLogistics
+            args "fluidlogistics"
+        }
+    }
+}
+
+tasks.named("check") {
+    dependsOn "tankStandalone", "tankWithLogistics"
 }

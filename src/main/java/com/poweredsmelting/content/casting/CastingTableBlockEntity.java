@@ -8,6 +8,7 @@ import com.poweredsmelting.register.ModFluids;
 import com.poweredsmelting.register.ModRecipeTypes;
 import com.poweredsmelting.register.ModTags;
 import com.simibubi.create.api.equipment.goggles.IHaveGoggleInformation;
+import com.simibubi.create.content.kinetics.press.MechanicalPressBlock;
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
@@ -247,12 +248,12 @@ public class CastingTableBlockEntity extends SmartBlockEntity implements IHaveGo
         FluidStack stored = tank.getPrimaryHandler().getFluid();
         if (stored.getAmount() < 1000 || !stored.isComponentsPatchEmpty())
             return ItemInteractionResult.FAIL;
-        FluidStack drained = tank.getPrimaryHandler().drain(stored.copyWithAmount(1000),
-                IFluidHandler.FluidAction.EXECUTE);
-        ItemStack filled = ModFluids.filledBucket(drained);
+        FluidStack portion = stored.copyWithAmount(1000);
+        ItemStack filled = ModFluids.filledBucket(portion);
         if (filled.isEmpty())
             return ItemInteractionResult.FAIL;
-        player.setItemInHand(hand, filled);
+        tank.getPrimaryHandler().drain(portion, IFluidHandler.FluidAction.EXECUTE);
+        player.setItemInHand(hand, net.minecraft.world.item.ItemUtils.createFilledResult(held, player, filled));
         return ItemInteractionResult.SUCCESS;
     }
 
@@ -343,8 +344,11 @@ public class CastingTableBlockEntity extends SmartBlockEntity implements IHaveGo
         if (pressCycleActive)
             tooltip.add(Component.translatable("createpoweredsmelting.goggles.casting_table.pressing")
                     .withStyle(net.minecraft.ChatFormatting.GOLD));
-        else if (!canCastNow())
+        else if (level != null && !(level.getBlockState(worldPosition.above(2)).getBlock() instanceof MechanicalPressBlock))
             tooltip.add(Component.translatable("createpoweredsmelting.goggles.casting_table.no_press")
+                    .withStyle(net.minecraft.ChatFormatting.GRAY));
+        else if (tank.getPrimaryHandler().getFluid().isEmpty())
+            tooltip.add(Component.translatable("createpoweredsmelting.goggles.casting_table.no_fluid")
                     .withStyle(net.minecraft.ChatFormatting.GRAY));
         return shown;
     }
@@ -353,22 +357,24 @@ public class CastingTableBlockEntity extends SmartBlockEntity implements IHaveGo
     protected void write(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.write(tag, registries, clientPacket);
         tag.put("Inventory", inventory.serializeNBT(registries));
-        tag.putBoolean("PressCycleActive", pressCycleActive);
-        tag.putBoolean("PressCommitted", pressCommitted);
+        if (clientPacket)
+            tag.putBoolean("PressCycleActive", pressCycleActive);
     }
 
     @Override
     protected void read(CompoundTag tag, HolderLookup.Provider registries, boolean clientPacket) {
         super.read(tag, registries, clientPacket);
         inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
-        // A press cycle is not resumed across a load; the liquid and mold are, the hit is not.
-        pressCycleActive = false;
+        // Sync the animation to goggles, but never resume an old hit from disk.
+        pressCycleActive = clientPacket && tag.getBoolean("PressCycleActive");
         pressCommitted = false;
     }
 
+    private final IFluidHandler fluidHandler = new MoldFilteredFluidHandler(this);
+
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.CASTING_TABLE.get(),
-                (be, side) -> new MoldFilteredFluidHandler(be));
+                (be, side) -> be.fluidHandler);
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.CASTING_TABLE.get(),
                 (be, side) -> be.inventory);
     }

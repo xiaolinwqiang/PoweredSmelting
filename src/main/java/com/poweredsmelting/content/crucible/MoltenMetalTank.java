@@ -1,5 +1,6 @@
 package com.poweredsmelting.content.crucible;
 
+import net.neoforged.fml.ModList;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -23,11 +24,22 @@ public class MoltenMetalTank implements IFluidHandler {
     public static final int SLOT_COUNT = 4;
 
     private final int capacity;
-    private final FluidStack[] fluids = new FluidStack[SLOT_COUNT];
-    private Runnable changed = () -> {};
+    private final FluidStack[] fluids;
+    protected Runnable changed = () -> {};
 
     public MoltenMetalTank(int capacity) {
+        this(capacity, new FluidStack[SLOT_COUNT]);
+    }
+
+    static MoltenMetalTank create(int capacity) {
+        if (ModList.get().isLoaded("fluidlogistics"))
+            return LogisticsMoltenTank.createTank(capacity);
+        return new MoltenMetalTank(capacity);
+    }
+
+    MoltenMetalTank(int capacity, FluidStack[] storage) {
         this.capacity = capacity;
+        fluids = storage;
         for (int i = 0; i < SLOT_COUNT; i++)
             fluids[i] = FluidStack.EMPTY;
     }
@@ -66,68 +78,40 @@ public class MoltenMetalTank implements IFluidHandler {
 
     /** True only if every result can be inserted together without exceeding the shared capacity. */
     public boolean canAcceptAll(List<FluidStack> results) {
-        FluidStack[] copy = copyState();
-        for (FluidStack result : results)
-            if (!insertInto(copy, result))
-                return false;
-        return true;
+        return plan(results) != null;
     }
 
-    /**
-     * Commits all results together. Returns false and leaves the tank untouched if any result
-     * cannot be inserted.
-     */
     public boolean insertAll(List<FluidStack> results) {
-        FluidStack[] copy = copyState();
-        for (FluidStack result : results)
-            if (!insertInto(copy, result))
-                return false;
-        System.arraycopy(copy, 0, fluids, 0, SLOT_COUNT);
+        FluidStack[] next = plan(results);
+        if (next == null)
+            return false;
+        System.arraycopy(next, 0, fluids, 0, SLOT_COUNT);
         changed.run();
         return true;
     }
 
-    private FluidStack[] copyState() {
-        FluidStack[] copy = new FluidStack[SLOT_COUNT];
-        for (int i = 0; i < SLOT_COUNT; i++)
-            copy[i] = fluids[i].copy();
-        return copy;
-    }
-
-    private boolean insertInto(FluidStack[] state, FluidStack stack) {
-        if (stack.isEmpty())
-            return true;
-        int remaining = stack.getAmount();
-
-        // Merge into matching material first, so repeated results do not consume extra slots.
-        for (int i = 0; i < SLOT_COUNT && remaining > 0; i++) {
-            if (!FluidStack.isSameFluidSameComponents(state[i], stack))
-                continue;
-            int space = capacity - total(state);
-            int moved = Math.min(remaining, Math.max(0, space));
-            if (moved < remaining)
-                return false;
-            state[i] = state[i].copyWithAmount(state[i].getAmount() + moved);
-            remaining -= moved;
+    // Copy only the slots that change. Never mutate stacks shared with the live array.
+    private FluidStack[] plan(List<FluidStack> results) {
+        FluidStack[] next = fluids.clone();
+        int space = capacity - getTotalAmount();
+        for (FluidStack stack : results) {
+            if (stack.isEmpty() || stack.getAmount() > space)
+                return null;
+            int target = -1;
+            for (int i = 0; i < SLOT_COUNT; i++) {
+                if (FluidStack.isSameFluidSameComponents(next[i], stack)) {
+                    target = i;
+                    break;
+                }
+                if (target < 0 && next[i].isEmpty())
+                    target = i;
+            }
+            if (target < 0)
+                return null;
+            space -= stack.getAmount();
+            next[target] = stack.copyWithAmount(next[target].getAmount() + stack.getAmount());
         }
-        for (int i = 0; i < SLOT_COUNT && remaining > 0; i++) {
-            if (!state[i].isEmpty())
-                continue;
-            int space = capacity - total(state);
-            int moved = Math.min(remaining, Math.max(0, space));
-            if (moved < remaining)
-                return false;
-            state[i] = stack.copyWithAmount(moved);
-            remaining -= moved;
-        }
-        return remaining == 0;
-    }
-
-    private int total(FluidStack[] state) {
-        int total = 0;
-        for (FluidStack fluid : state)
-            total += fluid.getAmount();
-        return total;
+        return next;
     }
 
     public void clear() {
@@ -210,17 +194,7 @@ public class MoltenMetalTank implements IFluidHandler {
         for (int i = 0; i < SLOT_COUNT; i++) {
             if (!FluidStack.isSameFluidSameComponents(fluids[i], resource))
                 continue;
-            int amount = Math.min(resource.getAmount(), fluids[i].getAmount());
-            if (amount <= 0)
-                return FluidStack.EMPTY;
-            FluidStack drained = fluids[i].copyWithAmount(amount);
-            if (action.execute()) {
-                fluids[i] = fluids[i].getAmount() == amount
-                        ? FluidStack.EMPTY
-                        : fluids[i].copyWithAmount(fluids[i].getAmount() - amount);
-                changed.run();
-            }
-            return drained;
+            return drainSlot(i, resource.getAmount(), action);
         }
         return FluidStack.EMPTY;
     }
@@ -232,16 +206,19 @@ public class MoltenMetalTank implements IFluidHandler {
         for (int i = 0; i < SLOT_COUNT; i++) {
             if (fluids[i].isEmpty())
                 continue;
-            int amount = Math.min(maxDrain, fluids[i].getAmount());
-            FluidStack drained = fluids[i].copyWithAmount(amount);
-            if (action.execute()) {
-                fluids[i] = fluids[i].getAmount() == amount
-                        ? FluidStack.EMPTY
-                        : fluids[i].copyWithAmount(fluids[i].getAmount() - amount);
-                changed.run();
-            }
-            return drained;
+            return drainSlot(i, maxDrain, action);
         }
         return FluidStack.EMPTY;
+    }
+
+    private FluidStack drainSlot(int slot, int limit, FluidAction action) {
+        FluidStack stored = fluids[slot];
+        int amount = Math.min(limit, stored.getAmount());
+        FluidStack result = stored.copyWithAmount(amount);
+        if (action.execute()) {
+            fluids[slot] = stored.copyWithAmount(stored.getAmount() - amount);
+            changed.run();
+        }
+        return result;
     }
 }
