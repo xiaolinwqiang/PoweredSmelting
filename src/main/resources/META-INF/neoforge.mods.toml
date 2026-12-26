@@ -1,12 +1,13 @@
 modLoader = "javafml"
 loaderVersion = "[0,)"
-license = "LGPL-3.0-or-later"
+license = "MIT"
 
 [[mods]]
 modId = "${mod_id}"
 version = "${file.jarVersion}"
 displayName = "${mod_name}"
 authors = "${mod_author}"
+credits = "AI-assisted development"
 logoFile = "icon.png"
 description = '''
 Melt metals down with rotational power, move them as fluid, and cast them back into ingots.

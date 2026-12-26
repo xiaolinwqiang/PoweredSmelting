@@ -5,7 +5,7 @@ plugins {
 
 apply from: "./gradle/java.gradle"
 
-group = "com.poweredsmelting"
+group = project.mod_group_id
 version = "${minecraft_version}-${mod_version}"
 archivesBaseName = mod_id
 
@@ -143,7 +143,7 @@ sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
 ["tankStandalone", "tankWithLogistics"].each { taskName ->
     tasks.register(taskName, JavaExec) {
         group = "verification"
-        mainClass = "com.poweredsmelting.content.crucible.TankTest"
+        mainClass = "io.github.xiaolinwqiang.createpoweredsmelting.content.crucible.TankTest"
         enableAssertions = true
         classpath = sourceSets.test.output + sourceSets.main.runtimeClasspath
         if (taskName == "tankWithLogistics") {

@@ -24,7 +24,7 @@ def main():
     allowed = {
         'README.md', 'README.en.md', 'SOURCE.md', 'LICENSE', 'NOTICE', 'build.gradle',
         'gradle/wrapper/gradle-wrapper.jar',
-        'src/main/java/com/poweredsmelting/Example.java',
+        'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting/Example.java',
         'src/main/resources/assets/createpoweredsmelting/example.json',
         'src/main/resources/assets/createpoweredsmelting/示例.json',
         'models/casting_table.bbmodel', 'models/preview_casting_table.png',

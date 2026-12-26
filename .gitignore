@@ -17,6 +17,18 @@
 !/models/
 !/tools/
 
+# Player-facing artwork and technical guides.
+!/docs/
+/docs/*
+!/docs/technical.zh-CN.md
+!/docs/technical.en.md
+!/docs/assets/
+/docs/assets/*
+!/docs/assets/download.svg
+!/docs/assets/download.en.svg
+!/docs/assets/first-cast.svg
+!/docs/assets/first-cast.en.svg
+
 # Only modelling sources without embedded third-party textures are published.
 /models/*
 !/models/casting_table.bbmodel

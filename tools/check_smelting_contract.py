@@ -14,7 +14,7 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-JAVA = ROOT / 'src/main/java/com/poweredsmelting'
+JAVA = ROOT / 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting'
 RES = ROOT / 'src/main/resources'
 MODID = 'createpoweredsmelting'
 
@@ -43,7 +43,7 @@ def main():
     container = jar if jar else ROOT
     errors = []
 
-    fluids = text(ROOT, 'src/main/java/com/poweredsmelting/register/ModFluids.java')
+    fluids = text(ROOT, 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting/register/ModFluids.java')
     if 'virtualFluid' in fluids:
         errors.append('ModFluids still registers a VirtualFluid')
     for marker in ('.fluid(', '.source(BaseFlowingFluid.Source::new)', '.bucket()',
@@ -52,16 +52,16 @@ def main():
         if marker not in fluids:
             errors.append(f'ModFluids missing {marker}')
 
-    liquid = text(ROOT, 'src/main/java/com/poweredsmelting/content/molten/MoltenLiquidBlock.java')
+    liquid = text(ROOT, 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting/content/molten/MoltenLiquidBlock.java')
     for marker in ('RULE_DOFIRETICK', 'lavaHurt', 'isRandomlyTicking'):
         if marker not in liquid:
             errors.append(f'MoltenLiquidBlock missing {marker}')
 
-    jei = text(ROOT, 'src/main/java/com/poweredsmelting/compat/jei/MeltingCategory.java')
+    jei = text(ROOT, 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting/compat/jei/MeltingCategory.java')
     if 'AnimatedBlazeBurner' not in jei or 'visualizeAsBlazeBurner' not in jei:
         errors.append('melting JEI category does not render the heat condition')
 
-    kubejs = text(ROOT, 'src/main/java/com/poweredsmelting/compat/kubejs/PoweredSmeltingKubeJSPlugin.java')
+    kubejs = text(ROOT, 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting/compat/kubejs/PoweredSmeltingKubeJSPlugin.java')
     for marker in ('registerRecipeSchemas', 'heat_requirement', 'processing_time', 'results'):
         if marker not in kubejs:
             errors.append(f'KubeJS schema missing {marker}')
@@ -70,7 +70,7 @@ def main():
     if not (ROOT / 'examples/kubejs/melting.js').exists():
         errors.append('missing KubeJS example script')
 
-    table = text(ROOT, 'src/main/java/com/poweredsmelting/content/casting/CastingTableBlockEntity.java')
+    table = text(ROOT, 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting/content/casting/CastingTableBlockEntity.java')
     for marker in ('requestPressCycle', 'commitPress', 'finishPressCycle'):
         if marker not in table:
             errors.append(f'casting table missing {marker}')
@@ -82,7 +82,7 @@ def main():
         errors.append('mixin config does not list PressingBehaviourMixin')
     if 'AssemblyOperatorBlockItemMixin' not in json.loads(mixin)['mixins']:
         errors.append('missing casting table press placement hook')
-    placement = text(ROOT, 'src/main/java/com/poweredsmelting/mixin/AssemblyOperatorBlockItemMixin.java')
+    placement = text(ROOT, 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting/mixin/AssemblyOperatorBlockItemMixin.java')
     for marker in ('MechanicalPressBlock', 'CastingTableBlock', 'isSecondaryUseActive()', 'Direction.UP',
                    'isEmptyBlock(gap)', 'table.above(2)', 'canBeReplaced()', 'InteractionResult.FAIL',
                    'adjustContext(context, table)', 'target.equals(adjusted.getClickedPos())'):
@@ -102,7 +102,7 @@ def main():
     mods = resource_text(container, 'META-INF/neoforge.mods.toml')
     if 'createpoweredsmelting.mixins.json' not in mods:
         errors.append('mods.toml does not load the mixin config')
-    press_mixin = text(ROOT, 'src/main/java/com/poweredsmelting/mixin/PressingBehaviourMixin.java')
+    press_mixin = text(ROOT, 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting/mixin/PressingBehaviourMixin.java')
     for marker in ('runningTicks', 'prevRunningTicks', 'requestPressCycle', 'commitPress',
                    '@At("RETURN")'):
         if marker not in press_mixin:
@@ -115,8 +115,10 @@ def main():
     if not (RES / 'icon.png').exists() and not jar_has(container, 'icon.png'):
         errors.append('missing icon.png')
     props = (ROOT / 'gradle.properties').read_text(encoding='utf-8')
-    if 'mod_author=xiaolinwqiang/AI' not in props:
-        errors.append('mod_author is not xiaolinwqiang/AI')
+    if 'mod_author=xiaolinwqiang' not in props.splitlines():
+        errors.append('mod_author is not xiaolinwqiang')
+    if 'mod_group_id=io.github.xiaolinwqiang' not in props.splitlines():
+        errors.append('mod_group_id is not io.github.xiaolinwqiang')
 
     if isinstance(container, zipfile.ZipFile):
         casting = sorted(n for n in container.namelist()

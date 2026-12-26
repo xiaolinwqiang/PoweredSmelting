@@ -12,7 +12,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-JAVA = ROOT / 'src/main/java/com/poweredsmelting'
+JAVA = ROOT / 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting'
 RES = ROOT / 'src/main/resources'
 
 

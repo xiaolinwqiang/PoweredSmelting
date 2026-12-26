@@ -4,6 +4,12 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 java.withSourcesJar()
 java.withJavadocJar()
 
+tasks.withType(Jar).configureEach {
+    metaInf {
+        from('LICENSE', 'NOTICE')
+    }
+}
+
 jar {
     manifest {
         attributes([

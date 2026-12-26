@@ -84,7 +84,7 @@ def main():
             if error:
                 errors.append(error)
         if not jar:
-            casting_source = (args.root / 'src/main/java/com/poweredsmelting/content/casting/CastingTableBlock.java').read_text(encoding='utf-8')
+            casting_source = (args.root / 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting/content/casting/CastingTableBlock.java').read_text(encoding='utf-8')
             casting_shape = boxes_in(casting_source)
             casting_model = json.loads((args.root / f'src/main/resources/assets/{MODID}/models/block/casting_table.json').read_text(encoding='utf-8'))
             casting_boxes = [tuple(e['from'] + e['to']) for e in casting_model['elements']]
@@ -95,7 +95,7 @@ def main():
             if not re.search(r'getShape\([^)]*\)\s*\{\s*return SHAPE;', casting_source, re.S):
                 errors.append('CastingTableBlock does not use its shape')
 
-            crucible_source = (args.root / 'src/main/java/com/poweredsmelting/content/crucible/PoweredCrucibleBlock.java').read_text(encoding='utf-8')
+            crucible_source = (args.root / 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting/content/crucible/PoweredCrucibleBlock.java').read_text(encoding='utf-8')
             crucible_shape = boxes_in(crucible_source)
             crucible_model = json.loads((args.root / f'src/main/resources/assets/{MODID}/models/block/powered_crucible.json').read_text(encoding='utf-8'))
             crucible_boxes = [tuple(e['from'] + e['to']) for e in crucible_model['elements']]
