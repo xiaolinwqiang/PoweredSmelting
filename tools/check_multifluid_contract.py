@@ -48,7 +48,7 @@ def main():
 
     demo = RES / 'data/createpoweredsmelting/recipe/melting/create/smart_fluid_pipe.json'
     data = json.loads(demo.read_text(encoding='utf-8'))
-    expected = {'molten_brass': 136, 'molten_iron': 136, 'molten_copper': 102}
+    expected = {'molten_brass': 85, 'molten_iron': 85, 'molten_copper': 63}
     actual = {r['id'].split(':', 1)[1]: r['amount'] for r in data['results']}
     if actual != expected:
         errors.append(f'smart_fluid_pipe demo results drifted: {actual}')

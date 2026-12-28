@@ -6,9 +6,7 @@ import io.github.xiaolinwqiang.createpoweredsmelting.register.ModBlocks;
 import io.github.xiaolinwqiang.createpoweredsmelting.register.ModRecipeTypes;
 import com.simibubi.create.compat.jei.EmptyBackground;
 import com.simibubi.create.compat.jei.ItemIcon;
-import com.simibubi.create.compat.jei.category.animations.AnimatedBlazeBurner;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
-import com.simibubi.create.content.processing.recipe.HeatCondition;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.recipe.IFocusGroup;
@@ -27,17 +25,13 @@ public class MeltingCategory extends CreateRecipeCategory<MeltingRecipe> {
             CreatePoweredSmelting.asResource("melting"),
             (Class<RecipeHolder<MeltingRecipe>>) (Class<?>) RecipeHolder.class);
 
-    private static final int INPUT_X = 20;
-    private static final int FLUID_X = 100;
-    private static final int ROW_Y = 20;
-
-    private final AnimatedBlazeBurner heater = new AnimatedBlazeBurner();
+    private final FoundryAnimation animation = new FoundryAnimation(false);
 
     public MeltingCategory() {
         super(new Info<>(
                 TYPE,
                 Component.translatable("createpoweredsmelting.recipe.melting"),
-                new EmptyBackground(177, 72),
+                new EmptyBackground(FoundryAnimation.WIDTH, FoundryAnimation.HEIGHT),
                 new ItemIcon(() -> ModBlocks.POWERED_CRUCIBLE.asStack()),
                 MeltingCategory::recipes,
                 List.of(() -> ModBlocks.POWERED_CRUCIBLE.asStack())));
@@ -52,21 +46,20 @@ public class MeltingCategory extends CreateRecipeCategory<MeltingRecipe> {
 
     @Override
     protected void setRecipe(IRecipeLayoutBuilder builder, MeltingRecipe recipe, IFocusGroup focuses) {
+        FoundryAnimation.addHeatSlots(builder, recipe.getRequiredHeat());
         if (!recipe.getIngredients().isEmpty())
-            builder.addInputSlot(INPUT_X, ROW_Y)
+            builder.addInputSlot(16, 33).setBackground(getRenderedSlot(), -1, -1)
                     .addItemStacks(List.of(recipe.getIngredients().get(0).getItems()));
-        // A compound item can declare up to four material shares. Show them in a 2x2 grid;
-        // single-material recipes still occupy the first slot.
-        for (int i = 0; i < Math.min(4, recipe.getFluidResults().size()); i++)
-            addFluidSlot(builder, FLUID_X + (i % 2) * 22, ROW_Y + (i / 2) * 22,
+        int count = Math.min(4, recipe.getFluidResults().size());
+        for (int i = 0; i < count; i++)
+            addFluidSlot(builder, count == 1 ? 148 : 138 + i % 2 * 20,
+                    count <= 2 ? 33 : 23 + i / 2 * 20,
                     recipe.getFluidResults().get(i));
     }
 
     @Override
     protected void draw(MeltingRecipe recipe, IRecipeSlotsView slots, GuiGraphics graphics,
                         double mouseX, double mouseY) {
-        HeatCondition heat = recipe.getRequiredHeat();
-        if (heat != HeatCondition.NONE)
-            heater.withHeat(heat.visualizeAsBlazeBurner()).draw(graphics, 148, 38);
+        animation.drawRecipe(graphics, recipe.getRequiredHeat());
     }
 }

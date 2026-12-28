@@ -5,6 +5,8 @@ import io.github.xiaolinwqiang.createpoweredsmelting.content.casting.CastingReci
 import io.github.xiaolinwqiang.createpoweredsmelting.register.ModBlocks;
 import io.github.xiaolinwqiang.createpoweredsmelting.register.ModRecipeTypes;
 import com.simibubi.create.compat.jei.EmptyBackground;
+import com.simibubi.create.AllBlocks;
+import com.simibubi.create.foundation.gui.AllGuiTextures;
 import com.simibubi.create.compat.jei.ItemIcon;
 import com.simibubi.create.compat.jei.category.CreateRecipeCategory;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -25,19 +27,16 @@ public class CastingCategory extends CreateRecipeCategory<CastingRecipe> {
             CreatePoweredSmelting.asResource("casting"),
             (Class<RecipeHolder<CastingRecipe>>) (Class<?>) RecipeHolder.class);
 
-    private static final int MOLD_X = 10;
-    private static final int FLUID_X = 45;
-    private static final int OUTPUT_X = 120;
-    private static final int ROW_Y = 20;
+    private final FoundryAnimation animation = new FoundryAnimation(true);
 
     public CastingCategory() {
         super(new Info<>(
                 TYPE,
                 Component.translatable("createpoweredsmelting.recipe.casting"),
-                new EmptyBackground(177, 60),
+                new EmptyBackground(FoundryAnimation.WIDTH, FoundryAnimation.HEIGHT),
                 new ItemIcon(() -> ModBlocks.CASTING_TABLE.asStack()),
                 CastingCategory::recipes,
-                List.of(() -> ModBlocks.CASTING_TABLE.asStack())));
+                List.of(() -> ModBlocks.CASTING_TABLE.asStack(), () -> AllBlocks.MECHANICAL_PRESS.asStack())));
     }
 
     private static List<RecipeHolder<CastingRecipe>> recipes() {
@@ -49,19 +48,23 @@ public class CastingCategory extends CreateRecipeCategory<CastingRecipe> {
 
     @Override
     protected void setRecipe(IRecipeLayoutBuilder builder, CastingRecipe recipe, IFocusGroup focuses) {
+        FoundryAnimation.addHeatSlots(builder, recipe.getRequiredHeat());
         if (!recipe.getIngredients().isEmpty())
-            builder.addInputSlot(MOLD_X, ROW_Y)
+            builder.addInputSlot(16, 44)
+                    .addRichTooltipCallback((slot, tooltip) -> tooltip.add(
+                            Component.translatable("createpoweredsmelting.jei.reusable_mold")))
                     .addItemStacks(List.of(recipe.getIngredients().get(0).getItems()));
         if (!recipe.getFluidIngredients().isEmpty())
-            addFluidSlot(builder, FLUID_X, ROW_Y, recipe.getFluidIngredients().get(0));
+            addFluidSlot(builder, 16, 22, recipe.getFluidIngredients().get(0));
         if (!recipe.getRollableResults().isEmpty())
-            builder.addOutputSlot(OUTPUT_X, ROW_Y)
+            builder.addOutputSlot(148, 33).setBackground(getRenderedSlot(), -1, -1)
                     .addItemStack(recipe.getRollableResults().get(0).getStack());
     }
 
     @Override
     protected void draw(CastingRecipe recipe, IRecipeSlotsView slots, GuiGraphics graphics,
                         double mouseX, double mouseY) {
-        // The mold is never consumed, so there is nothing extra to draw.
+        animation.drawRecipe(graphics, recipe.getRequiredHeat());
+        AllGuiTextures.JEI_CATALYST_SLOT.render(graphics, 15, 43);
     }
 }

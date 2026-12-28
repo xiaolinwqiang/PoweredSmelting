@@ -5,15 +5,15 @@
 <h1 align="center">Create: Powered Smelting</h1>
 
 <p align="center">
-  <a href="#installation"><img src="https://img.shields.io/badge/MC_1.21.1-NeoForge-305e83" alt="Minecraft 1.21.1 · NeoForge"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-5a586c" alt="MIT"></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/MC_1.21.1-NeoForge-a54e33" alt="Minecraft 1.21.1 · NeoForge"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-535e58" alt="MIT"></a>
 </p>
 
 Melt metal in a Powered Crucible, pump it through Create pipes, then use a Mechanical Press and Casting Table to cast ingots, nuggets, or plates.
 
 <p align="center">
-  <a href="https://github.com/xiaolinwqiang/PoweredSmelting/releases"><img src="docs/assets/download.en.svg" width="126" alt="Download"></a>
-  <a href="#cast-an-iron-sheet-back-into-an-ingot"><img src="docs/assets/first-cast.en.svg" width="126" alt="First cast"></a>
+  <a href="https://github.com/xiaolinwqiang/PoweredSmelting/releases"><img src="docs/assets/download.en.svg" width="148" alt="Download"></a>
+  <a href="#cast-an-iron-sheet-back-into-an-ingot"><img src="docs/assets/first-cast.en.svg" width="148" alt="First cast"></a>
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@ Use Minecraft 1.21.1, Java 21 and NeoForge. Download the mod JAR from [Releases]
 
 ## Cast an iron sheet back into an ingot
 
-With the default recipes, **1 iron sheet → 144 mB of molten iron → 1 iron ingot**. Try this in a creative world or start with the [crafting recipes](#crafting).
+With the default recipes, **1 iron sheet → 90 mB of molten iron → 1 iron ingot**. Try this in a creative world or start with the [crafting recipes](#crafting).
 
 1. Place a Blaze Burner directly below the Powered Crucible and fuel it to the heated state. Supply rotational power to the rear shaft. The default minimum speed is **16 RPM**.
 2. Right-click the crucible with one iron sheet. Once it melts, check the amount of molten iron with Engineer’s Goggles.
@@ -41,7 +41,7 @@ With the default recipes, **1 iron sheet → 144 mB of molten iron → 1 iron in
 4. Sneak and right-click the top of the table with a Mechanical Press to place it **two blocks above the table**. Leave the intervening block free for the press head and power the press.
 5. After the press completes a cycle, right-click the table with an empty hand to collect the ingot. The mold stays in place for the next cast.
 
-> If the metal stays in the crucible, check the pipe connection, pump direction, power and mold. The shaft face cannot output fluid. If the table has 144 mB of molten iron but produces no ingot, check the press power and clearance.
+> If the metal stays in the crucible, check the pipe connection, pump direction, power and mold. The shaft face cannot output fluid. If the table has 90 mB of molten iron but produces no ingot, check the press power and clearance.
 
 [Powered Crucible](#powered-crucible) · [Casting Table](#casting-table) · [Molten metals](#molten-metals) · [Optional integrations](#optional-integrations)
 
@@ -51,26 +51,30 @@ With the default recipes, **1 iron sheet → 144 mB of molten iron → 1 iron in
 
 | Left | Center | Right |
 | --- | --- | --- |
-| Copper Sheet | Andesite Casing | Copper Sheet |
-| Andesite Casing | Basin | Andesite Casing |
-| Copper Sheet | Andesite Casing | Copper Sheet |
+| Brick | Basin | Brick |
+| Fluid Pipe | Andesite Casing | Fluid Pipe |
+| Block of Industrial Iron | Shaft | Block of Industrial Iron |
 
 **Casting Table**
 
 | Left | Center | Right |
 | --- | --- | --- |
-| Copper Sheet | Andesite Alloy | Copper Sheet |
-| Andesite Alloy | Andesite Casing | Andesite Alloy |
+| Block of Industrial Iron | Andesite Alloy | Block of Industrial Iron |
+| Metal Girder | Fluid Pipe | Metal Girder |
 | Obsidian | Obsidian | Obsidian |
+
+Cut two Iron Ingots in a stonecutter to get all four Blocks of Industrial Iron for both machines. Use individual bricks for the crucible lining.
 
 **Shapeless recipes**
 
+All three molds share a Polished Deepslate body and an Andesite Alloy frame. The iron part determines the shape and is consumed when crafting the reusable mold.
+
 | Item | Ingredients |
 | --- | --- |
-| Ingot Mold | 1 Andesite Alloy, 3 Stone |
-| Nugget Mold | 1 Andesite Alloy, 2 Stone |
-| Plate Mold | 1 Andesite Alloy, 1 Iron Sheet, 3 Stone |
-| Molten Metal Filter | 1 Filter, 1 Copper Sheet |
+| Ingot Mold | 2 Polished Deepslate, 1 Andesite Alloy, 1 Iron Ingot |
+| Nugget Mold | 2 Polished Deepslate, 1 Andesite Alloy, 1 Iron Nugget |
+| Plate Mold | 2 Polished Deepslate, 1 Andesite Alloy, 1 Iron Sheet |
+| Molten Metal Filter | 1 List Filter, 1 Copper Sheet |
 
 ## Machines and Mechanics
 
@@ -86,7 +90,7 @@ With the default recipes, **1 iron sheet → 144 mB of molten iron → 1 iron in
 | Filtering | Right-click with a Molten Metal Filter to take a sample for a Smart Fluid Pipe. |
 | Removal | Sneak and right-click with a Create wrench. Stored metal drops as Cooling Metal Lumps. |
 
-A melting recipe can yield up to four metals. Recovery from tools scales with remaining durability. Recipes define the outputs. For example, one Smart Fluid Pipe yields 136 mB of brass, 136 mB of iron and 102 mB of copper. A brass ingot melts into molten brass.
+A melting recipe can yield up to four metals. Recovery from tools scales with remaining durability. Recipes define the outputs. For example, one Smart Fluid Pipe yields 85 mB of brass, 85 mB of iron and 63 mB of copper. A brass ingot melts into molten brass.
 
 ### Casting Table
 
@@ -99,7 +103,9 @@ A melting recipe can yield up to four metals. Recovery from tools scales with re
 | Inspection | Engineer’s Goggles show the amount of fluid, mold and press status. |
 | Removal | Sneak and right-click with a Create wrench to remove the table. |
 
-The default recipes use 144 mB for one ingot or plate and 64 mB for four nuggets.
+One ingot or plate represents 90 mB, one nugget 10 mB, and a standard storage block 810 mB. The Nugget Mold consumes 40 mB per batch of four.
+
+**Upgrading a world**　Existing molten metal keeps its volume in mB and yields more metal under the new recipes. Modpack authors should update [custom melting and casting amounts](docs/technical.en.md#recipes-and-datapacks) together.
 
 ### Molten Metals
 

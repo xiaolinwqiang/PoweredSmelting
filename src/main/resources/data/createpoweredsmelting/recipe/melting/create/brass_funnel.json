@@ -10,11 +10,11 @@
   "results": [
     {
       "id": "createpoweredsmelting:molten_brass",
-      "amount": 68
+      "amount": 42
     },
     {
       "id": "createpoweredsmelting:molten_iron",
-      "amount": 68
+      "amount": 42
     }
   ]
 }

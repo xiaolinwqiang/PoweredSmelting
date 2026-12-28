@@ -18,7 +18,7 @@ import java.util.List;
  */
 public class MoltenMetalFilterItem extends Item {
 
-    public static final int CAPACITY = 144;
+    public static final int CAPACITY = 90;
 
     public MoltenMetalFilterItem(Properties properties) {
         super(properties);
@@ -75,7 +75,8 @@ public class MoltenMetalFilterItem extends Item {
 
         @Override
         public int getTankCapacity(int tank) {
-            return tank == 0 ? CAPACITY : 0;
+            // Legacy samples may hold more than one new ingot. Never refill that excess.
+            return tank == 0 ? Math.max(CAPACITY, getSample(container).getAmount()) : 0;
         }
 
         @Override
@@ -105,13 +106,7 @@ public class MoltenMetalFilterItem extends Item {
             FluidStack current = getSample(container);
             if (current.isEmpty() || !FluidStack.isSameFluidSameComponents(current, resource))
                 return FluidStack.EMPTY;
-            int amount = Math.min(resource.getAmount(), current.getAmount());
-            if (amount <= 0)
-                return FluidStack.EMPTY;
-            if (action.execute())
-                setSample(container, current.getAmount() == amount
-                        ? FluidStack.EMPTY : current.copyWithAmount(current.getAmount() - amount));
-            return current.copyWithAmount(amount);
+            return drain(resource.getAmount(), action);
         }
 
         @Override
@@ -120,9 +115,14 @@ public class MoltenMetalFilterItem extends Item {
             if (current.isEmpty() || maxDrain <= 0)
                 return FluidStack.EMPTY;
             int amount = Math.min(maxDrain, current.getAmount());
-            if (action.execute())
-                setSample(container, current.getAmount() == amount
-                        ? FluidStack.EMPTY : current.copyWithAmount(current.getAmount() - amount));
+            if (action.execute()) {
+                // Clamping the remainder via setSample would discard fluid on a partial drain.
+                if (current.getAmount() == amount)
+                    container.remove(ModDataComponents.FLUID_SAMPLE.get());
+                else
+                    container.set(ModDataComponents.FLUID_SAMPLE.get(),
+                            current.copyWithAmount(current.getAmount() - amount));
+            }
             return current.copyWithAmount(amount);
         }
     }

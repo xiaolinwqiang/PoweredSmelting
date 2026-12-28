@@ -123,6 +123,21 @@ def press(be_id, speed=32.0):
             "RunningTicks": I(0)}
 
 
+def casting_table(be_id):
+    """A ready-to-press table: reusable ingot mold and exactly one ingot's fluid share."""
+    return {
+        "id": S(be_id),
+        "Inventory": C({"Size": I(2), "Items": L(TAG_COMPOUND, [C({
+            "Slot": B(0), "id": S("createpoweredsmelting:ingot_mold"), "count": I(1),
+        })])}),
+        "Tanks": L(TAG_COMPOUND, [C({
+            "TankContent": fluid_content("createpoweredsmelting:molten_iron", 90),
+            "Level": C({"Value": Tag(TAG_FLOAT, 1.0), "Speed": Tag(TAG_FLOAT, 0.25),
+                        "Target": Tag(TAG_FLOAT, 1.0), "Force": B(1)}),
+        })]),
+    }
+
+
 # ---------------------------------------------------------------- scene: powered_crucible
 def build_crucible(path):
     s = Schem([6, 4, 6])
@@ -166,24 +181,15 @@ def build_casting(path):
     s.block((3, 1, 1), "create:creative_motor", {"facing": "west"},
             kinetic("create:motor"))
     s.block((2, 1, 2), "createpoweredsmelting:casting_table", None,
-            {"id": S("createpoweredsmelting:casting_table")})
+            casting_table("createpoweredsmelting:casting_table"))
     # The press sits in the same two-blocks-above position the spout would use. The pipe feeds
     # the table from the side, so the press position stays free.
     s.block((2, 3, 2), "create:mechanical_press", {"facing": "north"},
-            press("create:mechanical_press"))
+            press("create:mechanical_press", 0))
     s.block((2, 3, 3), "create:shaft", {"axis": "z", "waterlogged": "false"},
             kinetic("create:simple_kinetic"))
     s.block((2, 3, 4), "create:creative_motor", {"facing": "north"},
             kinetic("create:motor"))
-    s.block((3, 1, 2), "create:depot", None,
-            {"id": S("create:depot"), "OutputBuffer": C({
-                "Size": I(8),
-                "Items": L(TAG_COMPOUND, [C({
-                    "Slot": B(0),
-                    "id": S("minecraft:iron_nugget"),
-                    "count": I(4),
-                })]),
-            })})
     s.write(path)
 
 

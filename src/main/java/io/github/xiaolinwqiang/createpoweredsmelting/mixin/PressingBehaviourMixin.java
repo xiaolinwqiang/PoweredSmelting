@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Gives the casting table the press's real cycle instead of inventing a timer. The press still
@@ -22,12 +23,25 @@ public abstract class PressingBehaviourMixin {
     @Shadow public int runningTicks;
     @Shadow public int prevRunningTicks;
     @Shadow public boolean running;
+    @Shadow public PressingBehaviour.Mode mode;
     @Shadow public PressingBehaviour.PressingBehaviourSpecifics specifics;
 
     @Shadow public abstract void start(PressingBehaviour.Mode mode);
 
     private BlockEntityBehaviour poweredSmelting$self() {
         return (BlockEntityBehaviour) (Object) this;
+    }
+
+    // Both the fallback renderer and Flywheel obtain the normalized stroke here.
+    // WORLD has a 1-block multiplier. Keep its timing and leave BELT/BASIN alone.
+    @Inject(method = "getRenderedHeadOffset", at = @At("RETURN"), cancellable = true)
+    private void poweredSmelting$castingStroke(float partialTicks, CallbackInfoReturnable<Float> cir) {
+        if (mode != PressingBehaviour.Mode.WORLD || cir.getReturnValueF() <= 0)
+            return;
+        Level level = poweredSmelting$self().getWorld();
+        if (level != null && level.getBlockEntity(poweredSmelting$self().getPos().below(2))
+                instanceof CastingTableBlockEntity)
+            cir.setReturnValue(cir.getReturnValueF() * CastingTableBlockEntity.PRESS_TRAVEL);
     }
 
     @Inject(method = "tick", at = @At("HEAD"))

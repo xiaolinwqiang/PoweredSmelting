@@ -2,19 +2,28 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
+    "BFB",
     "PCP",
-    "CFC",
-    "PCP"
+    "ISI"
   ],
   "key": {
+    "B": {
+      "item": "minecraft:brick"
+    },
+    "F": {
+      "item": "create:basin"
+    },
     "P": {
-      "item": "create:copper_sheet"
+      "item": "create:fluid_pipe"
     },
     "C": {
       "item": "create:andesite_casing"
     },
-    "F": {
-      "item": "create:basin"
+    "I": {
+      "item": "create:industrial_iron_block"
+    },
+    "S": {
+      "item": "create:shaft"
     }
   },
   "result": {

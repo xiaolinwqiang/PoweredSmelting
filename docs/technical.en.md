@@ -6,6 +6,8 @@
 
 ## Recipes and Datapacks
 
+**Migrating from 144 to 90 mB per ingot**　The built-in recipes multiply the previous metal amounts by 5/8 and round each metal down to whole mB. Update both melting yields and casting costs in datapacks and KubeJS scripts to prevent duplication. Buckets still hold 1000 mB. Tank capacities, stored volumes and recorded lump amounts stay unchanged. Filters now hold 90 mB, and any excess in an older sample can still be drained.
+
 Use a datapack to add or override the built-in JSON recipes. Minecraft 1.21.1 uses the singular directory name `recipe`.
 
 ```text
@@ -28,7 +30,7 @@ data/<namespace>/recipe/casting/
   "results": [
     {
       "id": "createpoweredsmelting:molten_iron",
-      "amount": 144
+      "amount": 90
     }
   ]
 }
@@ -51,7 +53,7 @@ data/<namespace>/recipe/casting/
     },
     {
       "type": "neoforge:tag",
-      "amount": 144,
+      "amount": 90,
       "tag": "createpoweredsmelting:molten_iron"
     }
   ],
@@ -119,7 +121,7 @@ event.recipes.createpoweredsmelting.melting(
 ServerEvents.recipes(event => {
   event.recipes.createpoweredsmelting.melting(
     'minecraft:iron_pickaxe',
-    Fluid.of('createpoweredsmelting:molten_iron', 410),
+    Fluid.of('createpoweredsmelting:molten_iron', 256),
     240,
     'heated'
   )
@@ -133,9 +135,9 @@ ServerEvents.recipes(event => {
   event.recipes.createpoweredsmelting.melting(
     'create:smart_fluid_pipe',
     [
-      Fluid.of('createpoweredsmelting:molten_brass', 136),
-      Fluid.of('createpoweredsmelting:molten_iron', 136),
-      Fluid.of('createpoweredsmelting:molten_copper', 102)
+      Fluid.of('createpoweredsmelting:molten_brass', 85),
+      Fluid.of('createpoweredsmelting:molten_iron', 85),
+      Fluid.of('createpoweredsmelting:molten_copper', 63)
     ],
     240,
     'heated'

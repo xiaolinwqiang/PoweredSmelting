@@ -7,7 +7,7 @@
     },
     {
       "type": "neoforge:tag",
-      "amount": 64,
+      "amount": 40,
       "tag": "createpoweredsmelting:molten_gold"
     }
   ],

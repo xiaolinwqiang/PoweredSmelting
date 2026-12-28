@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""交付前静态自检：本机跑不了 runClient，所以用脚本兜住最容易静默出错的几类问题。
+"""交付前静态自检，覆盖资源和 Ponder 结构中容易静默出错的几类问题。
 
 1. resources 下所有 JSON 能否解析
 2. 模型 / 方块状态里引用的贴图是否真的存在
@@ -8,8 +8,8 @@
 5. Ponder 结构的 NBT **标签类型**是否和原版读取器要求的一致
 6. Ponder 结构里方块实体 id 是否真的在目标版本注册过
 
-第 4 条最要紧：Ponder 结构里写错一个属性，客户端在资源重载时报错或渲染成空气，
-而本机没有能跑起来的客户端，只能靠比对真实的方块状态 JSON 来兜住。
+Ponder 结构里写错一个属性，客户端可能在资源重载时报错或渲染成空气。
+第 4 条通过比对真实的方块状态 JSON 检查这些属性。
 
 第 5、6 条是补上的一次事故教训。原先第 6 条写的是「方块实体 id 必须和方块名一致」，
 这条**假设本身就是错的**（`create:creative_motor` 的方块实体叫 `create:motor`，
@@ -280,13 +280,26 @@ for path in ponder_files:
         if nbt_tag is None:
             continue
         nbt_raw = nbt_tag.value
-        if nbt_raw.get("id", Tag(0, None)).value not in ("create:fluid_tank", "create:spout"):
+        be_id = nbt_raw.get("id", Tag(0, None)).value
+        table = be_id == "createpoweredsmelting:casting_table"
+        if not table and be_id not in ("create:fluid_tank", "create:spout"):
             continue
         window = nbt_raw.get("Window")
         if window is not None and window.type != TAG_BYTE:
             problems.append(f"Ponder 流体罐 Window 不是 TAG_BYTE {path.name}")
         contents = [nbt_raw.get("TankContent")]
         tanks_tag = nbt_raw.get("Tanks")
+        if table:
+            try:
+                mold, = nbt_raw["Inventory"].value["Items"].value.items
+                tank, = tanks_tag.value.items
+                metal = tank["TankContent"].value["Fluid"].value
+                if (mold["Slot"].value != 0 or mold["id"].value != "createpoweredsmelting:ingot_mold"
+                        or metal["id"].value != "createpoweredsmelting:molten_iron"
+                        or metal["amount"].value != 90):
+                    problems.append(f"Ponder 铸型台应预装锭铸型和 90 mB 熔融铁 {path.name}")
+            except (AttributeError, KeyError, TypeError, ValueError):
+                problems.append(f"Ponder 铸型台 Inventory 或 Tanks 数据不完整 {path.name}")
         for seg in tanks_tag.value.items if tanks_tag else []:
             seg = seg.value if isinstance(seg, Tag) else seg
             contents.append(seg.get("TankContent"))

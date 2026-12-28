@@ -1,7 +1,11 @@
 package io.github.xiaolinwqiang.createpoweredsmelting.compat.ponder;
 
-import io.github.xiaolinwqiang.createpoweredsmelting.register.ModItems;
 import com.simibubi.create.foundation.ponder.CreateSceneBuilder;
+import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
+import com.simibubi.create.content.kinetics.press.PressingBehaviour;
+import io.github.xiaolinwqiang.createpoweredsmelting.content.casting.CastingTableBlockEntity;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.createmod.catnip.math.Pointing;
 import net.createmod.ponder.api.PonderPalette;
 import net.createmod.ponder.api.scene.SceneBuilder;
@@ -123,7 +127,9 @@ public class CPScenes {
         BlockPos press = util.grid().at(2, 3, 2);
         Selection tableSel = util.select().position(table);
         Selection tank = util.select().fromTo(0, 1, 2, 0, 2, 2);
-        Selection feed = util.select().fromTo(1, 1, 1, 3, 1, 2);
+        Selection feed = util.select().fromTo(1, 1, 1, 3, 1, 1)
+                .add(util.select().position(1, 1, 2));
+        Selection drive = util.select().fromTo(2, 3, 2, 2, 3, 4);
 
         scene.world().showSection(tank, Direction.DOWN);
         scene.idle(10);
@@ -140,47 +146,54 @@ public class CPScenes {
         scene.idle(10);
         scene.overlay().showText(70)
                 .attachKeyFrame()
-                .text("A mechanical pump moves the molten metal; a bare pipe has no flow by itself")
+                .text("A mechanical pump moves molten metal into the table; a bare pipe has no flow by itself")
                 .pointAt(util.vector().topOf(util.grid().at(1, 1, 2)))
                 .placeNearTarget();
         scene.idle(80);
 
         Vec3 tableTop = util.vector().topOf(table);
-        scene.overlay().showControls(tableTop, Pointing.DOWN, 50)
-                .rightClick()
-                .withItem(new ItemStack(ModItems.INGOT_MOLD.get()));
         scene.overlay().showText(60)
                 .attachKeyFrame()
-                .text("Place a mold in the table. Molds are never used up")
+                .text("The reusable ingot mold sits in the table with 90 mB of molten iron")
                 .pointAt(tableTop)
                 .placeNearTarget();
         scene.idle(70);
 
-        scene.world().showSection(util.select().position(press), Direction.DOWN);
+        scene.world().showSection(drive, Direction.DOWN);
         scene.idle(10);
         scene.overlay().showText(70)
                 .attachKeyFrame()
-                .text("A Create mechanical press two blocks above must complete a real press cycle")
+                .text("The Create press is two blocks above the table; it must finish its full cycle to cast")
                 .pointAt(util.vector().topOf(press))
                 .placeNearTarget();
         scene.idle(80);
 
-        scene.world().setKineticSpeed(util.select().fromTo(1, 1, 1, 3, 1, 2), 32);
-        scene.world().setKineticSpeed(util.select().position(press), 32);
-        scene.effects().indicateSuccess(press);
+        scene.world().setKineticSpeed(drive, 32);
+        // A virtual world has no server-side recipe cycle. At 32 RPM the press
+        // advances four cycle units per tick, reaching the midpoint after 30 ticks.
+        scene.world().modifyBlockEntity(press, MechanicalPressBlockEntity.class,
+                be -> be.getPressingBehaviour().start(PressingBehaviour.Mode.WORLD));
+        scene.idle(30);
+        scene.world().modifyBlockEntityNBT(tableSel, CastingTableBlockEntity.class, nbt -> {
+            nbt.getList("Tanks", Tag.TAG_COMPOUND).getCompound(0).put("TankContent", new CompoundTag());
+            CompoundTag ingot = (CompoundTag) new ItemStack(Items.IRON_INGOT)
+                    .save(scene.world().getHolderLookupProvider());
+            ingot.putInt("Slot", CastingTableBlockEntity.OUTPUT_SLOT);
+            nbt.getCompound("Inventory").getList("Items", Tag.TAG_COMPOUND).add(ingot);
+        });
+        scene.idle(32);
+        scene.effects().indicateSuccess(table);
         scene.overlay().showText(80)
                 .attachKeyFrame()
                 .colored(PonderPalette.GREEN)
-                .text("64 mB of metal makes four nuggets; 144 mB makes one ingot or one plate")
+                .text("40 mB makes four nuggets; 90 mB makes one ingot or one plate")
                 .pointAt(util.vector().topOf(table))
                 .placeNearTarget();
         scene.idle(90);
 
-        scene.world().showSection(util.select().position(3, 1, 2), Direction.DOWN);
-        scene.idle(10);
         scene.overlay().showText(70)
                 .attachKeyFrame()
-                .text("The cast stays in the output slot; keep pressing until that stack is full")
+                .text("The cast stays in the table's output slot; remove it before the stack reaches its limit")
                 .pointAt(tableTop)
                 .placeNearTarget();
         scene.idle(80);

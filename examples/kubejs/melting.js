@@ -4,7 +4,7 @@
 ServerEvents.recipes(event => {
   event.recipes.createpoweredsmelting.melting(
     'minecraft:iron_pickaxe',
-    Fluid.of('createpoweredsmelting:molten_iron', 410),
+    Fluid.of('createpoweredsmelting:molten_iron', 256),
     240,
     'heated'
   )
@@ -13,9 +13,9 @@ ServerEvents.recipes(event => {
   event.recipes.createpoweredsmelting.melting(
     'create:smart_fluid_pipe',
     [
-      Fluid.of('createpoweredsmelting:molten_brass', 136),
-      Fluid.of('createpoweredsmelting:molten_iron', 136),
-      Fluid.of('createpoweredsmelting:molten_copper', 102)
+      Fluid.of('createpoweredsmelting:molten_brass', 85),
+      Fluid.of('createpoweredsmelting:molten_iron', 85),
+      Fluid.of('createpoweredsmelting:molten_copper', 63)
     ],
     240,
     'heated'

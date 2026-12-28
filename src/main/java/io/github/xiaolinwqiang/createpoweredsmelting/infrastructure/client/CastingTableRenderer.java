@@ -1,5 +1,7 @@
 package io.github.xiaolinwqiang.createpoweredsmelting.infrastructure.client;
 
+import com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import io.github.xiaolinwqiang.createpoweredsmelting.content.casting.CastingTableBlockEntity;
@@ -36,8 +38,15 @@ public class CastingTableRenderer extends SafeBlockEntityRenderer<CastingTableBl
                     3F / 16F, 10.25F / 16F, 3F / 16F, 13F / 16F, top, 13F / 16F,
                     buffer, ms, light, false, true);
         }
-        renderItem(be, be.getMold(), 11.25F / 16F, 0.625F, ms, buffer, light, overlay);
-        renderItem(be, be.getOutput(), 12.0F / 16F, 0.5F, ms, buffer, light, overlay);
+        // A generated item is one model pixel thick before scaling.
+        float surface = CastingTableBlockEntity.CONTACT_HEIGHT;
+        renderItem(be, be.getMold(), surface - 0.3125F / 16F, 0.625F, ms, buffer, light, overlay);
+        if (!be.getOutput().isEmpty() && be.getLevel().getBlockEntity(be.getBlockPos().above(2))
+                instanceof MechanicalPressBlockEntity press
+                && press.getPressingBehaviour().getRenderedHeadOffset(partialTicks)
+                    > CastingTableBlockEntity.PRESS_TRAVEL - 0.5F / 16F)
+            return;
+        renderItem(be, be.getOutput(), surface + 0.25F / 16F, 0.5F, ms, buffer, light, overlay);
     }
 
     private void renderItem(CastingTableBlockEntity be, ItemStack stack, float height, float scale,

@@ -4,7 +4,7 @@
 
 This is a source/jar gate, not a runtime proof. It catches the silent mistakes that compilation
 alone cannot: virtual fluids left behind, an autonomous table cast path, a missing mixin config,
-nugget recipes still consuming 16 mB, and assets that the new ids do not actually ship.
+nugget recipes not consuming 40 mB per batch, and assets that the new ids do not actually ship.
 """
 import argparse
 import json
@@ -58,7 +58,9 @@ def main():
             errors.append(f'MoltenLiquidBlock missing {marker}')
 
     jei = text(ROOT, 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting/compat/jei/MeltingCategory.java')
-    if 'AnimatedBlazeBurner' not in jei or 'visualizeAsBlazeBurner' not in jei:
+    animation = text(ROOT, 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting/compat/jei/FoundryAnimation.java')
+    if ('animation.drawRecipe(graphics, recipe.getRequiredHeat())' not in jei
+            or 'AnimatedBlazeBurner' not in animation or 'visualizeAsBlazeBurner' not in animation):
         errors.append('melting JEI category does not render the heat condition')
 
     kubejs = text(ROOT, 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting/compat/kubejs/PoweredSmeltingKubeJSPlugin.java')
@@ -104,7 +106,7 @@ def main():
         errors.append('mods.toml does not load the mixin config')
     press_mixin = text(ROOT, 'src/main/java/io/github/xiaolinwqiang/createpoweredsmelting/mixin/PressingBehaviourMixin.java')
     for marker in ('runningTicks', 'prevRunningTicks', 'requestPressCycle', 'commitPress',
-                   '@At("RETURN")'):
+                   '@At("RETURN")', 'getRenderedHeadOffset', 'CastingTableBlockEntity.PRESS_TRAVEL'):
         if marker not in press_mixin:
             errors.append(f'press mixin missing {marker}')
     if '@At("TAIL")' in press_mixin:
@@ -133,19 +135,19 @@ def main():
             errors.append(f'{name}: casting heat is not none')
         if name.endswith('_nugget.json'):
             amounts = [i.get('amount') for i in recipe.get('ingredients', []) if 'tag' in i]
-            if amounts != [64]:
-                errors.append(f'{name}: nugget fluid amount is {amounts}, not [64]')
+            if amounts != [40]:
+                errors.append(f'{name}: nugget fluid amount is {amounts}, not [40]')
             if recipe['results'][0].get('count') != 4:
                 errors.append(f'{name}: nugget output count is not 4')
 
     iron = json.loads(resource_text(container,
                                     'data/createpoweredsmelting/recipe/melting/minecraft/iron_pickaxe.json'))
-    if iron['results'][0]['amount'] != 410:
-        errors.append('iron pickaxe full-durability budget is not 410')
+    if iron['results'][0]['amount'] != 256:
+        errors.append('iron pickaxe full-durability budget is not 256')
     smart = json.loads(resource_text(container,
                                      'data/createpoweredsmelting/recipe/melting/create/smart_fluid_pipe.json'))
     if {r['id'].split(':', 1)[1]: r['amount'] for r in smart['results']} != {
-            'molten_brass': 136, 'molten_iron': 136, 'molten_copper': 102}:
+            'molten_brass': 85, 'molten_iron': 85, 'molten_copper': 63}:
         errors.append('smart fluid pipe multi-material budget is wrong')
 
     for metal in ('copper', 'iron', 'gold', 'zinc', 'brass'):
@@ -187,15 +189,16 @@ def main():
     if isinstance(container, zipfile.ZipFile):
         ponder = container.read('assets/createpoweredsmelting/ponder/casting_table.nbt')
     decoded = gzip.decompress(ponder)
-    for marker in (b'create:mechanical_pump', b'create:cogwheel', b'minecraft:iron_nugget'):
+    for marker in (b'create:mechanical_pump', b'create:cogwheel', b'create:mechanical_press',
+                   b'createpoweredsmelting:ingot_mold', b'createpoweredsmelting:molten_iron'):
         if marker not in decoded:
             errors.append(f'casting Ponder missing {marker.decode()}')
 
     model = json.loads(resource_text(
         container, 'assets/createpoweredsmelting/models/block/casting_table.json'))
     top = max(e['to'][1] for e in model['elements'])
-    if top != 13:
-        errors.append(f'casting table model top is {top}, not 13/16')
+    if top != 12 or 'CONTACT_HEIGHT = 12 / 16f' not in table or 'PRESS_TRAVEL = 2 - CONTACT_HEIGHT' not in table:
+        errors.append(f'casting table and press must meet at 12/16 (model top {top})')
 
     if jar:
         jar.close()

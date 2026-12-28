@@ -10,11 +10,11 @@
   "results": [
     {
       "id": "createpoweredsmelting:molten_gold",
-      "amount": 136
+      "amount": 85
     },
     {
       "id": "createpoweredsmelting:molten_iron",
-      "amount": 76
+      "amount": 47
     }
   ]
 }

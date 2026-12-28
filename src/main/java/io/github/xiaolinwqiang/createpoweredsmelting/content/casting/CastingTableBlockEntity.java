@@ -14,6 +14,8 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 import com.simibubi.create.foundation.blockEntity.behaviour.fluid.SmartFluidTankBehaviour;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
@@ -47,6 +49,8 @@ public class CastingTableBlockEntity extends SmartBlockEntity implements IHaveGo
 
     public static final int MOLD_SLOT = 0;
     public static final int OUTPUT_SLOT = 1;
+    public static final float CONTACT_HEIGHT = 12 / 16f;
+    public static final float PRESS_TRAVEL = 2 - CONTACT_HEIGHT;
 
     protected SmartFluidTankBehaviour tank;
 
@@ -125,6 +129,14 @@ public class CastingTableBlockEntity extends SmartBlockEntity implements IHaveGo
             return;
         }
         applyRecipe(recipe);
+        // Create plays the impact sound. Emit only for a successfully committed cast.
+        if (level instanceof ServerLevel server) {
+            double x = worldPosition.getX() + 0.5;
+            double y = worldPosition.getY() + CONTACT_HEIGHT;
+            double z = worldPosition.getZ() + 0.5;
+            server.sendParticles(ParticleTypes.LAVA, x, y, z, 3, 0.22, 0, 0.22, 0);
+            server.sendParticles(ParticleTypes.POOF, x, y, z, 5, 0.25, 0.02, 0.25, 0.025);
+        }
         setChanged();
         sendData();
     }

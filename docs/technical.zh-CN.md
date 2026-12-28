@@ -6,6 +6,8 @@
 
 ## 配方与数据包
 
+**从 144 mB/锭升级到 90 mB/锭**　内置金属配方按原用量的 5/8 换算，每种金属的结果分别向下取整到整 mB。数据包和 KubeJS 脚本需要同步调整熔化产量与浇注消耗，否则可能循环增殖。桶仍为 1000 mB，储罐容量、已存熔体和冷却金属团的记录量不变。取样器容量改为 90 mB，旧样本超出的部分可继续取出。
+
 内置配方使用 JSON，可在数据包中覆盖或追加。Minecraft 1.21.1 的目录名为单数 `recipe`。
 
 ```text
@@ -28,7 +30,7 @@ data/<namespace>/recipe/casting/
   "results": [
     {
       "id": "createpoweredsmelting:molten_iron",
-      "amount": 144
+      "amount": 90
     }
   ]
 }
@@ -51,7 +53,7 @@ data/<namespace>/recipe/casting/
     },
     {
       "type": "neoforge:tag",
-      "amount": 144,
+      "amount": 90,
       "tag": "createpoweredsmelting:molten_iron"
     }
   ],
@@ -119,7 +121,7 @@ event.recipes.createpoweredsmelting.melting(
 ServerEvents.recipes(event => {
   event.recipes.createpoweredsmelting.melting(
     'minecraft:iron_pickaxe',
-    Fluid.of('createpoweredsmelting:molten_iron', 410),
+    Fluid.of('createpoweredsmelting:molten_iron', 256),
     240,
     'heated'
   )
@@ -133,9 +135,9 @@ ServerEvents.recipes(event => {
   event.recipes.createpoweredsmelting.melting(
     'create:smart_fluid_pipe',
     [
-      Fluid.of('createpoweredsmelting:molten_brass', 136),
-      Fluid.of('createpoweredsmelting:molten_iron', 136),
-      Fluid.of('createpoweredsmelting:molten_copper', 102)
+      Fluid.of('createpoweredsmelting:molten_brass', 85),
+      Fluid.of('createpoweredsmelting:molten_iron', 85),
+      Fluid.of('createpoweredsmelting:molten_copper', 63)
     ],
     240,
     'heated'

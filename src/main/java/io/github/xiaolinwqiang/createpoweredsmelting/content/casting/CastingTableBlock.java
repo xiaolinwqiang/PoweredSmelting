@@ -33,14 +33,14 @@ public class CastingTableBlock extends Block implements IBE<CastingTableBlockEnt
             Block.box(4, 5, 4, 12, 8, 12),
             Block.box(0, 8, 0, 16, 9, 16),
             Block.box(0, 9, 0, 16, 10.5, 16),
-            Block.box(0, 10.5, 0, 3, 13, 3),
-            Block.box(13, 10.5, 0, 16, 13, 3),
-            Block.box(0, 10.5, 13, 3, 13, 16),
-            Block.box(13, 10.5, 13, 16, 13, 16),
-            Block.box(3, 10.5, 1, 13, 12.5, 3),
-            Block.box(3, 10.5, 13, 13, 12.5, 15),
-            Block.box(1, 10.5, 3, 3, 12.5, 13),
-            Block.box(13, 10.5, 3, 15, 12.5, 13));
+            Block.box(0, 10.5, 0, 3, 12, 3),
+            Block.box(13, 10.5, 0, 16, 12, 3),
+            Block.box(0, 10.5, 13, 3, 12, 16),
+            Block.box(13, 10.5, 13, 16, 12, 16),
+            Block.box(3, 10.5, 1, 13, 12, 3),
+            Block.box(3, 10.5, 13, 13, 12, 15),
+            Block.box(1, 10.5, 3, 3, 12, 13),
+            Block.box(13, 10.5, 3, 15, 12, 13));
 
     public CastingTableBlock(Properties properties) {
         super(properties);
