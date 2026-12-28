@@ -1,0 +1,14 @@
+{
+  "values": [
+    "createpoweredsmelting:molten_copper",
+    "createpoweredsmelting:flowing_molten_copper",
+    "createpoweredsmelting:molten_iron",
+    "createpoweredsmelting:flowing_molten_iron",
+    "createpoweredsmelting:molten_gold",
+    "createpoweredsmelting:flowing_molten_gold",
+    "createpoweredsmelting:molten_zinc",
+    "createpoweredsmelting:flowing_molten_zinc",
+    "createpoweredsmelting:molten_brass",
+    "createpoweredsmelting:flowing_molten_brass"
+  ]
+}

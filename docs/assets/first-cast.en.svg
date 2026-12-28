@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 48" width="296" height="96">
+  <title>First cast</title>
+  <g shape-rendering="crispEdges">
+    <path fill="#1c1c21" d="M5 0h138v4h4v40h-4v4H5v-4H1V4h4z"/>
+    <path fill="#353c38" d="M6 2h136v4h3v36h-3v4H6v-4H3V6h3z"/>
+    <path fill="#535e58" d="M6 2h136v4h3v34h-3v2H6v-2H3V6h3z"/>
+    <path fill="#a3afa2" d="M6 2h136v3H6v35H3V6h3z"/>
+    <path fill="#262c2b" d="M44 6h2v34h-2zM136 9h4v4h-4zm0 24h4v4h-4z"/>
+    <path fill="#303035" d="M8 7h32v33H8z"/>
+    <path fill="#1d1e22" d="M8 7h32v2H10v31H8z"/>
+    <path fill="#9da69b" d="M12 9h24v5H12zm9 5h6v6h-6zM15 20h18v5H15z"/>
+    <path fill="#d7dccd" d="M12 9h24v2H12zm3 11h18v2H15z"/>
+    <path fill="#ffae32" d="M18 28h12v4H18z"/>
+    <path fill="#de7851" d="M11 29h5v4h16v-4h5v7H11z"/>
+    <path fill="#8a4b3c" d="M11 36h26v2H11z"/>
+  </g>
+  <text x="90" y="29" text-anchor="middle" font-family="Arial, Microsoft YaHei, PingFang SC, sans-serif" font-weight="bold" font-size="16" fill="#fff8e8">First cast</text>
+</svg>

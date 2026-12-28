@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.xiaolinwqiang.createpoweredsmelting.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "AssemblyOperatorBlockItemMixin",
+    "PressingBehaviourMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

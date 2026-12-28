@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "createpoweredsmelting:ingot_mold",
+    "createpoweredsmelting:nugget_mold",
+    "createpoweredsmelting:plate_mold"
+  ]
+}

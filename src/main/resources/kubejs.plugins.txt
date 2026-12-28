@@ -1,0 +1,1 @@
+io.github.xiaolinwqiang.createpoweredsmelting.compat.kubejs.PoweredSmeltingKubeJSPlugin

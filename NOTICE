@@ -1,0 +1,12 @@
+Create: Powered Smelting
+Copyright (c) 2026 xiaolinwqiang
+AI-assisted development.
+
+The original mod and its documentation are distributed under the MIT License.
+See LICENSE for the full terms.
+
+NeoForge, Create, Ponder, Registrate, Flywheel, JEI, KubeJS and
+Create: Fluid Logistics remain under their respective licenses.
+Gradle resolves these dependencies separately. Their source code is
+not included in this repository. The Gradle Wrapper is distributed
+under the Apache License, Version 2.0.
